@@ -19,11 +19,19 @@ def output_folder() -> Path:
     return Path("/output")
 
 
+def check(line: str) -> str:
+    """Hold the line to the gate: one line, 1-140 characters, quoted speech."""
+    if "\n" in line or not 1 <= len(line) <= 140:
+        raise ValueError(f"line is {len(line)} characters, gate wants 1-140")
+    if line.count('"') != 2:
+        raise ValueError("the spoken sentence must sit inside one pair of quotes")
+    return line
+
+
 def main() -> None:
-    assert 1 <= len(LINE) <= 140, len(LINE)
     folder = output_folder()
     folder.mkdir(parents=True, exist_ok=True)
-    (folder / "entry.txt").write_text(LINE, encoding="utf-8")
+    (folder / "entry.txt").write_text(check(LINE), encoding="utf-8")
 
 
 if __name__ == "__main__":
